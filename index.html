@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOOD FOR ALL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            color: #FFD700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .login-btn, .logout-btn {
+            background-color: #1B5E20;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .login-btn:hover, .logout-btn:hover {
+            background-color: #0D3B13;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .page-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            padding: 1rem;
+            margin: 1rem auto;
+            max-width: 800px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        #home-page .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        #home-page .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #home-page .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            background-color: #388E3C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            min-width: 200px;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.15);
+            transform: translateY(-3px);
+        }
+
+        #home-page .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 4rem 2rem;
+            background-color: #fff;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 220px;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 2rem;
+             background: url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
+        }
+
+        .auth-card {
+            background-color: rgba(255,255,255,0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .auth-card h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #4CAF50;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .auth-card h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .auth-link a {
+            color: #4CAF50;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .auth-link a:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4CAF50;
+            transition: width 0.3s;
+        }
+
+        .auth-link a:hover:after {
+            width: 100%;
+        }
+
+        .form-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            color: #4CAF50;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .form-card h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Orphanages Page Styles */
+        #orphanages-page {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .organizations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .organization-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .organization-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .org-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .org-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .organization-card:hover .org-image img {
+            transform: scale(1.1);
+        }
+
+        .org-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 1;
+        }
+
+        .org-details {
+            padding: 1.8rem;
+        }
+
+        .org-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #4CAF50;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .org-details h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #4CAF50;
+        }
+
+        .org-details p {
+            margin-bottom: 0.8rem;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .org-details p i {
+            color: #4CAF50;
+            min-width: 20px;
+        }
+
+        .children-count {
+            background: #E8F5E9;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            color: #2E7D32;
+            margin-top: 5px;
+        }
+
+        .donate-btn {
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .donate-btn i {
+            margin-right: 8px;
+        }
+
+        .donate-btn:hover {
+            background: linear-gradient(90deg, #43A047 0%, #1B5E20 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            overflow: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: modalAppear 0.4s ease;
+        }
+        
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .close-btn {
+            position: absolute;
+            right: 25px;
+            top: 20px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+        
+        .close-btn:hover {
+            color: #f44336;
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #2E7D32;
+            font-size: 1.8rem;
+        }
+        
+        .form-container {
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .form-frame {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .form-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-direction: column;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .form-notice {
+            background: #E8F5E9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #2E7D32;
+        }
+
+        #about-page {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-text h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            height: 400px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mission-section {
+            background: linear-gradient(rgba(76, 175, 80, 0.9), rgba(46, 125, 50, 0.9));
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            color: white;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .mission-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-section p {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .impact-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .impact-card i {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .impact-card p {
+            color: #666;
+        }
+
+        #contact-page {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            padding: 2.5rem;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .contact-info h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        .contact-card {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .contact-card i {
+            font-size: 1.5rem;
+            min-width: 30px;
+            color: #FFD700;
+        }
+
+        .contact-card div h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card div p {
+            line-height: 1.6;
+        }
+
+        .contact-map {
+            margin-top: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .team-section {
+            margin-top: 5rem;
+        }
+
+        .team-section h3 {
+            text-align: center;
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .team-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #4CAF50;
+            border-radius: 2px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .member-image {
+            height: 250px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-image i {
+            font-size: 5rem;
+            color: #4CAF50;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .member-info p {
+            color: #4CAF50;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #4CAF50;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #FFD700;
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            transform: translateX(5px);
+            color: #FFD700;
+        }
+
+        .footer-links i {
+            color: #FFD700;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: #FFD700;
+            color: #1B5E20;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0.8;
+        }
+
+        .validation-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        /* Request List Styles */
+        .request-list {
+            margin-top: 2rem;
+        }
+
+        .request-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .request-title {
+            font-size: 1.3rem;
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .request-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .request-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .request-detail i {
+            color: #4CAF50;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-accept {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        .btn-accept:hover {
+            background-color: #388E3C;
+        }
+
+        .btn-reject {
+            background-color: #f44336;
+            color: white;
+            border: none;
+        }
+
+        .btn-reject:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Feedback Page Styles */
+        #feedback-page {
+            padding: 2rem 1rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .feedback-form-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .feedback-section-title {
+            text-align: center;
+            margin: 1rem 0;
+            color: #2E7D32;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .feedback-section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: #4CAF50;
+        }
+
+        .feedback-input {
+            padding: 10px 12px;
+            margin: 8px auto;
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+
+        .feedback-input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .feedback-textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .camera-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+            position: relative;
+        }
+
+        .feedback-video, .feedback-canvas {
+            width: 200px;
+            height: 150px;
+            border-radius: 8px;
+            border: 2px solid #4CAF50;
+            background: #000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .feedback-canvas {
+            display: none;
+        }
+
+        .feedback-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .feedback-btn:hover {
+            background-color: #388E3C;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .feedback-btn-secondary {
+            background-color: #f44336;
+        }
+
+        .feedback-btn-secondary:hover {
+            background-color: #d32f2f;
+        }
+
+        .feedback-btn-small {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .feedback-btn-delete {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: rgba(244, 67, 54, 0.8);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            display: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .feedback-btn-delete:hover {
+            background-color: rgba(211, 47, 47, 0.9);
+        }
+
+        .location-info {
+            background-color: rgba(232, 245, 233, 0.8);
+            padding: 0.8rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 0.9rem;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-container input {
+            width: auto;
+            accent-color: #4CAF50;
+        }
+
+        /* Posts display */
+        .posts-container {
+            margin-top: 1.5rem;
+        }
+
+        .post {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Smaller posted images */
+        .post-image {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 0 auto 0.8rem;
+            display: block;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .post-image:hover {
+            transform: scale(1.03);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-donor {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: #2E7D32;
+        }
+
+        .post-desc {
+            margin: 0.8rem 0;
+            padding: 0.8rem;
+            background-color: rgba(249, 249, 249, 0.7);
+            border-radius: 6px;
+            text-align: left;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 0.8rem 0;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+        }
+
+        .post-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .post-stat:hover {
+            color: #2E7D32;
+        }
+
+        .post-comments {
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .comment {
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #2E7D32;
+            font-size: 0.9rem;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 0.8rem;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .comment-submit {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .comment-submit:hover {
+            background-color: #388E3C;
+        }
+
+        .appreciation-note {
+            margin: 0.8rem 0;
+            padding: 0.8rem;
+            background-color: rgba(232, 245, 233, 0.7);
+            border-radius: 6px;
+            font-style: italic;
+            text-align: center;
+            color: #2E7D32;
+            font-size: 0.9rem;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 0.8rem;
+            margin-top: -5px;
+            margin-bottom: 5px;
+            display: none;
+        }
+
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #2E7D32, #1B5E20);
+                padding: 1.5rem;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.8rem 0;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            /* Feedback page mobile styles */
+            .feedback-video, .feedback-canvas {
+                width: 180px;
+                height: 135px;
+            }
+
+            .post-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-card {
+                padding: 1.5rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .request-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>Food For All</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home-page')">Home</a></li>
+                 <li><a href="#" onclick="showPage('request-page')">Requests</a></li>
+                <li><a href="#" onclick="showPage('orphanages-page')">Orphanages</a></li>
+                <li><a href="#" onclick="showPage('feedback-page')">Share Impact</a></li>
+                <li><a href="#" onclick="showPage('about-page')">About</a></li>
+                <li><a href="#" onclick="showPage('contact-page')">Contact</a></li>
+                <li><a href="#" onclick="logout()" class="logout-btn" id="logout-btn" style="display: none;">Logout</a></li>
+                <li><a href="#" onclick="showPage('login-page')" class="login-btn" id="login-btn">Login</a></li>
+            </ul>
+            <div class="burger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Message Container -->
+    <div id="message-container" class="message" style="display: none;"></div>
+
+    <!-- Login Page (shown first) -->
+    <div id="login-page" class="page-container active">
+        <main class="auth-container">
+            <div class="auth-card">
+                <h2>Login to Food For All</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password (6 characters only)</label>
+                        <input type="password" id="login-password" name="password" minlength="6" maxlength="6" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <button type="button" class="btn-secondary" id="resend-verification-btn" onclick="resendVerification()" style="margin-left:10px;">Resend verification</button>
+                </form>
+                <p class="auth-link">Don't have an account? <a href="#" onclick="showPage('signup-page')">Register</a></p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="page-container">
+        <main class="auth-container">
+            <div class="auth-card">
+                <h2>Create your account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label for="signup-username">Username (letters only) *</label>
+                        <input type="text" id="signup-username" name="username" pattern="[A-Za-z]+" required>
+                        <div id="username-error" class="error-message" style="display: none;">Username must contain only letters</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email *</label>
+                        <input type="email" id="signup-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number (starts with 6-9) *</label>
+                        <input type="tel" id="signup-phone" name="phone" pattern="[6-9][0-9]{9}" required>
+                        <div id="phone-error" class="error-message" style="display: none;">Phone must start with 6,7,8 or 9 and be 10 digits</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password (6 characters only) *</label>
+                        <input type="password" id="signup-password" name="password" minlength="6" maxlength="6" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-container">
+        <section class="hero">
+            <div class="hero-content">
+                <h2>If you can't feed a hundred people, then just feed one</h2>
+                <p>Join us in reducing food waste and helping those in need. Together we can make a difference.</p>
+                <div class="cta-buttons">
+                    <a href="#" onclick="showPage('donate-page')" class="btn-primary">Donate Food</a>
+                    <a href="#" onclick="showPage('register-org-page')" class="btn-secondary">Register Organization</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-utensils"></i>
+                <h5> meals have been donated to support the hungry and reduce food waste</h5>
+                <p>Meals Donated</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h5>active donors regularly contribute food to help those in need</h5>
+                <p>Active Donors</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h5>we provide food to organization that supports the hunger and homeless</h5>
+                <p>Organizations </p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-leaf"></i>
+                <h5>we help reduce food waste by sharing extra meals with those in need</h5>
+                <p>Food Waste Reduced</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Donate Page -->
+    <div id="donate-page" class="page-container">
+        <div class="form-container">
+            <div class="form-card">
+                <h2>Food Donation Form</h2>
+                <form id="donationForm" class="donation-form">
+                    <div class="form-group">
+                        <label for="donor-name">Your Name *</label>
+                        <input type="text" id="donor-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="donor-phone">Phone Number *</label>
+                            <input type="tel" id="donor-phone" placeholder="9876543210" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit phone number starting with 6,7,8 or 9" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="donor-email">Email Address *</label>
+                            <input type="email" id="donor-email" placeholder="your@email.com" required readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pickup-address">Pickup Address *</label>
+                        <textarea id="pickup-address" placeholder="Enter complete pickup address with landmarks" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="food-type">Food Type *</label>
+                        <select id="food-type" required>
+                            <option value="">Select food type</option>
+                            <option value="raw">Raw Food</option>
+                            <option value="cooked">Cooked Food</option>
+                            <option value="packed">Packed Food</option>
+                        </select>
+                    </div>
+                    
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="quantity">Quantity (servings) *</label>
+                            <input type="number" id="quantity" placeholder="Number of people it can serve" min="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expiry">Expiry Date & Time *</label>
+                            <input type="datetime-local" id="expiry" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Submit Donation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Organization Registration Page -->
+    <div id="register-org-page" class="page-container">
+        <div class="form-container">
+            <div class="form-card">
+                <h2>Organization Registration</h2>
+                <form id="orgRegistrationForm">
+                    <div class="form-group">
+                        <label for="org-name">Organization Name *</label>
+                        <input type="text" id="org-name" placeholder="Enter organization name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="org-type">Organization Type *</label>
+                        <select id="org-type" required>
+                            <option value="">Select organization type</option>
+                            <option value="orphanage">Orphanage</option>
+                            <option value="oldage">Old Age Home</option>
+                            <option value="ngo">NGO</option>
+                            <option value="shelter">Shelter Home</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label for="org-phone">Phone Number *</label>
+                            <input type="tel" id="org-phone" placeholder="9876543210" pattern="[6-9][0-9]{9}" title="Please enter a valid 10-digit phone number starting with 6,7,8 or 9" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="org-email">Email Address *</label>
+                            <input type="email" id="org-email" placeholder="organization@email.com" required readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="org-address">Complete Address *</label>
+                        <textarea id="org-address" placeholder="Enter complete address with landmarks" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="org-description">Description (Number of people served, special needs, etc.)</label>
+                        <textarea id="org-description" placeholder="Tell us about your organization and its needs"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Submit Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Page (shows submitted requests) -->
+    <div id="request-page" class="page-container">
+        <div class="form-container">
+            <div class="section-title">
+                <h2>Organization Requests</h2>
+            </div>
+            
+            <div class="request-list" id="requestList">
+                <!-- Requests will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Orphanages Page -->
+    <div id="orphanages-page" class="page-container">
+        <div class="section-title">
+            <h2>Our Partner Orphanages</h2>
+            <p>Select an orphanage to schedule your food donation. Your contribution will bring smiles to children's faces.</p>
+        </div>
+        
+        <div class="organizations-grid">
+            <!-- Orphanage 1 -->
+            <div class="organization-card">
+                <div class="org-image">
+                    <img src="g.s foundation.jpg" alt="">
+                </div>
+                <div class="org-details">
+                    <h3>g.s foundation</h3>
+                    <div class="org-info">
+                        <p><i class="fas fa-users"></i> <span class="children-count">50 children</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> Vizag, Andhra Pradesh</p>
+                        <p><i class="fas fa-info-circle"></i> Specializes in care for school-aged children</p>
+                    </div>
+                    <button class="donate-btn" onclick="openScheduleModal('g.s foundation')">
+                        <i class="fas fa-calendar-check"></i> Schedule Food Donation
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Orphanage 2 -->
+            <div class="organization-card">
+                <div class="org-image">
+                    <img src="manasu.jpg">
+                </div>
+                <div class="org-details">
+                    <h3>Manasu Orphanage</h3>
+                    <div class="org-info">
+                        <p><i class="fas fa-users"></i> <span class="children-count">35 children</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> Vizag, Andhra Pradesh</p>
+                        <p><i class="fas fa-info-circle"></i> Focus on holistic child development</p>
+                    </div>
+                    <button class="donate-btn" onclick="openScheduleModal('Manasu Orphanage')">
+                        <i class="fas fa-calendar-check"></i> Schedule Food Donation
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Orphanage 3 -->
+            <div class="organization-card">
+                <div class="org-image">
+                    <img src="a.jpg" alt="Aradhana Children Home">
+                </div>
+                <div class="org-details">
+                    <h3>Aradhana Children Home</h3>
+                    <div class="org-info">
+                        <p><i class="fas fa-users"></i> <span class="children-count">60 children</span></p>
+                        <p><i class="fas fa-map-marker-alt"></i> Vizag, Andhra Pradesh</p>
+                        <p><i class="fas fa-info-circle"></i> Caring for children of all ages since 2005</p>
+                    </div>
+                    <button class="donate-btn" onclick="openScheduleModal('Aradhana Children Home')">
+                        <i class="fas fa-calendar-check"></i> Schedule Food Donation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donation Form Modal -->
+    <div id="donationModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Schedule Your Food Donation</h3>
+            </div>
+            <div class="form-container">
+                <div id="formLoader" class="form-loader">
+                    <div class="loader-spinner"></div>
+                    <p>Loading donation form...</p>
+                </div>
+                <iframe id="donationFormFrame" class="form-frame" onload="hideLoader()" frameborder="0" marginheight="0" marginwidth="0" style="width:100%; height:600px; border:none;">Loading...</iframe>
+            </div>
+            <div class="form-notice">
+                <i class="fas fa-info-circle"></i> After submitting the form, you'll receive a confirmation email with further instructions.
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback/Photo Submission Page -->
+    <div id="feedback-page" class="page-container">
+        <div class="feedback-form-container">
+            <h2 class="feedback-section-title">Share Your Food Contribution</h2>
+            
+            <input type="text" id="feedback-name" class="feedback-input" placeholder="Your Name" required>
+            
+            <input type="tel" id="feedback-phone" class="feedback-input" placeholder="Phone Number (10 digits)" required>
+            <div id="phone-error" class="error-message">Please enter a valid 10-digit phone number</div>
+            
+            <input type="email" id="feedback-email" class="feedback-input" placeholder="Email ID" required>
+            <div id="email-error" class="error-message">Please enter a valid email address</div>
+            
+            <input type="text" id="feedback-area" class="feedback-input" placeholder="Fetching Area..." readonly>
+            <input type="text" id="feedback-location" class="feedback-input" placeholder="Fetching Location..." readonly>
+            <input type="text" id="feedback-datetime" class="feedback-input" readonly>
+
+            <div class="feedback-section-title" style="font-size: 1.2rem; margin: 0.8rem 0;">Capture Your Contribution</div>
+            
+            <div class="camera-container">
+                <div class="feedback-btn-delete" id="feedback-delete-btn" onclick="deletePhoto()">
+                    <i class="fas fa-times"></i>
+                </div>
+                <video id="feedback-video" class="feedback-video" autoplay playsinline></video>
+                <canvas id="feedback-canvas" class="feedback-canvas" width="200" height="150"></canvas>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="feedback-btn feedback-btn-small" onclick="capturePhoto()" id="feedback-capture-btn">
+                    <i class="fas fa-camera"></i> Capture
+                </button>
+                <button class="feedback-btn feedback-btn-secondary feedback-btn-small" id="feedback-retake-btn" onclick="retakePhoto()" style="display: none;">
+                    <i class="fas fa-redo"></i> Retake
+                </button>
+            </div>
+
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <div id="feedback-location-data">Getting location data...</div>
+            </div>
+
+            <textarea id="feedback-comments" class="feedback-input feedback-textarea" placeholder="Tell us about your contribution (what food was shared, how many people were served, etc.)"></textarea>
+            
+            <div class="checkbox-container">
+                <input type="checkbox" id="feedback-appreciation">
+                <label for="feedback-appreciation">Include appreciation note</label>
+            </div>
+
+            <button class="feedback-btn" onclick="uploadFeedback()" style="width: 100%;">
+                <i class="fas fa-share"></i> Share Your Contribution
+            </button>
+        </div>
+
+        <div class="posts-container" id="feedback-postsContainer"></div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>Food For All is a passionate initiative started by a group of socially conscious individuals from Vizag, committed to addressing the dual challenges of food waste and hunger in our community.</p>
+                <p>Our journey began in 2020 when we witnessed the heartbreaking contrast between mountains of wasted food at events and restaurants, and the empty plates of those struggling to find their next meal. We knew there had to be a better way.</p>
+                <p>Today, we've built a network connecting food donors with organizations serving the hungry. Our technology platform makes it easy for anyone with surplus food to donate, and for organizations to receive the nourishment they desperately need.</p>
+                <p>We believe that access to food is a fundamental human right, and that reducing food waste is one of the most impactful ways we can care for both people and our planet.</p>
+            </div>
+            <div class="about-image">
+                <img src="donate.jpg" alt="Food Donate Team">
+            </div>
+        </div>
+        
+        <div class="mission-section">
+            <h3>Our Mission</h3>
+            <p>To create a sustainable ecosystem that prevents food waste while ensuring that no one in our community goes to bed hungry. We aim to bridge the gap between surplus and need through technology, compassion, and community engagement.</p>
+            <p>Every day, we work towards our vision of a world where food is valued, not wasted, and where everyone has access to nutritious meals.</p>
+        </div>
+        
+        <div class="impact-section">
+            <div class="impact-card">
+                <i class="fas fa-utensils"></i>
+                <h5> meals have been donated to support the hungry and reduce food waste</h5>
+                <p>Meals Donated</p>
+            </div>
+            <div class="impact-card">
+                <i class="fas fa-users"></i>
+                 <h5>active donors regularly contribute food to help those in need</h5>
+                <p>Active Donors</p>
+            </div>
+            <div class="impact-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                 <h5>we provide food to organization that supports the hunger and homeless</h5>
+                <p>Organizations </p>
+            </div>
+            <div class="impact-card">
+                <i class="fas fa-leaf"></i>
+                <h5>we help reduce food waste by sharing extra meals with those in need</h5>
+                <p>Food Waste Reduced</p>
+            
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Vignan Institute of Engineering for Women</p>
+                        <p>Kappujagrajjupeta, Visakhapatnam</p>
+                        <p>Andhra Pradesh 530046</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 9876543210</p>
+                        <p>+91 9123456789</p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>foodforallorg@gmail.com</p>
+                        <p>support@foodforallorg.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-card">
+                <h2>Send us a message</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Email</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject</label>
+                        <input type="text" id="contact-subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Your Message</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About Food For All</h3>
+                <p>Food For All is a platform dedicated to reducing food waste and fighting hunger by connecting food donors with organizations that serve the needy.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/food_for_all_org?igsh=YWRhanZwN20wNGlk" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showPage('home-page')"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#" onclick="showPage('orphanages-page')"><i class="fas fa-chevron-right"></i> Orphanages</a></li>
+                    <li><a href="#" onclick="showPage('request-page')"><i class="fas fa-chevron-right"></i> Requests</a></li>
+                    <li><a href="#" onclick="showPage('feedback-page')"><i class="fas fa-chevron-right"></i> Share Impact</a></li>
+                    <li><a href="#" onclick="showPage('about-page')"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact-page')"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Vignan Institute of Engineering for Women, Visakhapatnam, AP 530046</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+                <p><i class="fas fa-envelope"></i> foodforallorg@gmail.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Food For All. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Store all registered users and organization requests
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let orgRequests = JSON.parse(localStorage.getItem('orgRequests')) || [];
+        let feedbackPosts = JSON.parse(localStorage.getItem('feedbackPosts')) || [];
+        let currentUser = null;
+        let feedbackCameraStream = null;
+        let feedbackHasCapturedPhoto = false;
+        let feedbackWatchId = null;
+        let feedbackLat = "", feedbackLon = "", feedbackAreaName = "";
+
+        // Always show login page on initial load
+        function initializeApp() {
+            showPage('login-page');
+            updateNavVisibility(false);
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Prefill email in forms if logged in
+            if ((pageId === 'donate-page' || pageId === 'register-org-page' || pageId === 'feedback-page') && currentUser) {
+                const emailField = pageId === 'donate-page' ? 'donor-email' : 
+                                 pageId === 'register-org-page' ? 'org-email' : 'feedback-email';
+                document.getElementById(emailField).value = currentUser.email;
+            }
+            
+            // Load requests if showing request page
+            if (pageId === 'request-page') {
+                loadRequests();
+            }
+            
+            // Initialize feedback page if showing feedback page
+            if (pageId === 'feedback-page') {
+                initializeFeedbackPage();
+            }
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            document.querySelector('.nav-links').classList.remove('active');
+        }
+
+        // Toggle navigation links visibility based on login status
+        function updateNavVisibility(isLoggedIn) {
+            const navLinks = document.querySelectorAll('.nav-links li:not(:last-child)');
+            navLinks.forEach(link => {
+                link.style.display = isLoggedIn ? 'block' : 'none';
+            });
+            document.getElementById('login-btn').style.display = isLoggedIn ? 'none' : 'block';
+            document.getElementById('logout-btn').style.display = isLoggedIn ? 'block' : 'none';
+        }
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+
+        // Form Validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePhone(phone) {
+            const re = /^[6-9]\d{9}$/;
+            return re.test(phone);
+        }
+
+        function validateUsername(username) {
+            const re = /^[A-Za-z]+$/;
+            return re.test(username);
+        }
+
+        // Show message function
+        function showMessage(message, isSuccess) {
+            const messageContainer = document.getElementById('message-container');
+            messageContainer.textContent = message;
+            messageContainer.className = isSuccess ? 'message success' : 'message error';
+            messageContainer.style.display = 'block';
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageContainer.style.display = 'none';
+            }, 5000);
+        }
+
+        // Login Form - try server first, fallback to localStorage
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                showMessage('Please fill in all fields', false);
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showMessage('Please enter a valid email address', false);
+                return;
+            }
+
+            if (password.length !== 6) {
+                showMessage('Password must be exactly 6 characters', false);
+                return;
+            }
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                // If server responded with JSON
+                const data = await res.json();
+                if (data && data.status === 'success') {
+                    currentUser = data.user;
+                    // persist minimal user to localStorage for UI state when offline
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showPage('home-page');
+                    updateNavVisibility(true);
+                    showMessage('Login successful! Welcome back.', true);
+                    return;
+                }
+
+                // If server returned error, fall back to local check
+                // (also handles 4xx responses)
+                const localUser = users.find(u => u.email === email && u.password === password);
+                if (localUser) {
+                    currentUser = localUser;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showPage('home-page');
+                    updateNavVisibility(true);
+                    showMessage('Login successful (local)!', true);
+                } else {
+                    showMessage((data && data.message) || 'Invalid email or password', false);
+                }
+            } catch (err) {
+                // Server unreachable — fallback to previous localStorage method
+                console.warn('Server login failed, falling back to local:', err);
+                const localUser = users.find(u => u.email === email && u.password === password);
+                if (localUser) {
+                    currentUser = localUser;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    showPage('home-page');
+                    updateNavVisibility(true);
+                    showMessage('Login successful (local)!', true);
+                } else {
+                    showMessage('Invalid email or password (and server is unavailable)', false);
+                }
+            }
+        });
+
+        // Signup Form - call server then fallback to localStorage
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const phone = document.getElementById('signup-phone').value;
+            const password = document.getElementById('signup-password').value;
+
+            // Validate username (letters only)
+            if (!validateUsername(username)) {
+                document.getElementById('username-error').style.display = 'block';
+                return;
+            } else {
+                document.getElementById('username-error').style.display = 'none';
+            }
+
+            // Validate phone (starts with 6-9)
+            if (!validatePhone(phone)) {
+                document.getElementById('phone-error').style.display = 'block';
+                return;
+            } else {
+                document.getElementById('phone-error').style.display = 'none';
+            }
+
+            if (!email || !password) {
+                showMessage('Please fill in all fields', false);
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showMessage('Please enter a valid email address', false);
+                return;
+            }
+
+            if (password.length !== 6) {
+                showMessage('Password must be exactly 6 characters', false);
+                return;
+            }
+
+            // Check if email is already registered locally
+            if (users.some(u => u.email === email)) {
+                showMessage('This email is already registered. Please login instead.', false);
+                return;
+            }
+
+            try {
+                const res = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, phone, password })
+                });
+
+                const data = await res.json();
+                if (data && data.status === 'success') {
+                    // Add to local users list for offline fallback
+                    const newUser = data.user;
+                    users.push(Object.assign({}, newUser, { password }));
+                    localStorage.setItem('users', JSON.stringify(users));
+                    showMessage('Registration successful! Please login with your credentials.', true);
+                    this.reset();
+                    showPage('login-page');
+                    return;
+                }
+
+                // If server returned an error, fall back to client-side registration
+                users.push({ username, email, phone, password });
+                localStorage.setItem('users', JSON.stringify(users));
+                showMessage('Registered locally (server error). Please login.', true);
+                this.reset();
+                showPage('login-page');
+            } catch (err) {
+                // Server unreachable - fallback to local registration
+                console.warn('Server register failed, saving locally:', err);
+                users.push({ username, email, phone, password });
+                localStorage.setItem('users', JSON.stringify(users));
+                showMessage('Registered locally (server unavailable). Please login.', true);
+                this.reset();
+                showPage('login-page');
+            }
+        });
+
+        // Organization Registration Form
+        document.getElementById('orgRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const orgName = document.getElementById('org-name').value;
+            const orgType = document.getElementById('org-type').value;
+            const phone = document.getElementById('org-phone').value;
+            const email = document.getElementById('org-email').value;
+            const address = document.getElementById('org-address').value;
+            const description = document.getElementById('org-description').value;
+            
+            // Validate inputs
+            if (!orgName || !orgType || !phone || !email || !address) {
+                showMessage('Please fill in all required fields', false);
+                return;
+            }
+            
+            if (!validatePhone(phone)) {
+                showMessage('Please enter a valid 10-digit phone number starting with 6,7,8 or 9', false);
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showMessage('Please enter a valid email address', false);
+                return;
+            }
+            
+            // Create new request
+            const newRequest = {
+                id: Date.now(),
+                orgName: orgName,
+                orgType: orgType,
+                phone: phone,
+                email: email,
+                address: address,
+                description: description,
+                date: new Date().toLocaleString(),
+                status: 'pending',
+                submittedBy: currentUser.email // Track who submitted the request
+            };
+            
+            // Add to requests array
+            orgRequests.push(newRequest);
+            localStorage.setItem('orgRequests', JSON.stringify(orgRequests));
+            
+            // Show success message and reset form
+            showMessage('Your request has been submitted successfully!', true);
+            this.reset();
+            showPage('home-page');
+        });
+
+        // Load and display requests
+        function loadRequests() {
+            const requestList = document.getElementById('requestList');
+            requestList.innerHTML = '';
+            
+            // Filter requests to show only pending ones or those submitted by current user
+            const filteredRequests = orgRequests.filter(request => 
+                request.status === 'pending' || 
+                (request.submittedBy === currentUser.email && request.status === 'rejected')
+            );
+            
+            if (filteredRequests.length === 0) {
+                requestList.innerHTML = '<p>No requests found.</p>';
+                return;
+            }
+            
+            filteredRequests.forEach(request => {
+                const requestItem = document.createElement('div');
+                requestItem.className = 'request-item';
+                requestItem.innerHTML = `
+                    <div class="request-header">
+                        <div class="request-title">${request.orgName}</div>
+                        <div class="request-date">${request.date}</div>
+                    </div>
+                    <div class="request-details">
+                        <div class="request-detail">
+                            <i class="fas fa-phone"></i>
+                            <span>${request.phone}</span>
+                        </div>
+                        <div class="request-detail">
+                            <i class="fas fa-envelope"></i>
+                            <span>${request.email}</span>
+                        </div>
+                        <div class="request-detail">
+                            <i class="fas fa-home"></i>
+                            <span>${request.orgType}</span>
+                        </div>
+                    </div>
+                    <div class="request-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${request.address}</span>
+                    </div>
+                    ${request.description ? `
+                    <div class="request-detail">
+                        <i class="fas fa-info-circle"></i>
+                        <span>${request.description}</span>
+                    </div>` : ''}
+                    <div class="request-actions">
+                        ${request.submittedBy === currentUser.email && request.status === 'rejected' ? 
+                            `<div style="color: #f44336; font-weight: 500;">This request was rejected</div>` : 
+                            `<button class="btn-small btn-reject" onclick="rejectRequest(${request.id})">Reject</button>`
+                        }
+                    </div>
+                `;
+                requestList.appendChild(requestItem);
+            });
+        }
+
+        // Reject request function
+        function rejectRequest(id) {
+            const requestIndex = orgRequests.findIndex(r => r.id === id);
+            if (requestIndex !== -1) {
+                // Only allow rejection if the current user is the one who submitted the request
+                if (orgRequests[requestIndex].submittedBy === currentUser.email) {
+                    orgRequests[requestIndex].status = 'rejected';
+                    localStorage.setItem('orgRequests', JSON.stringify(orgRequests));
+                    loadRequests();
+                    showMessage('Request rejected successfully!', true);
+                } else {
+                    showMessage('You can only reject requests that you submitted', false);
+                }
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            showPage('login-page');
+            updateNavVisibility(false);
+            showMessage('You have been logged out successfully.', true);
+        }
+
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showMessage('Thank you for your message! We will get back to you soon.', true);
+            this.reset();
+        });
+
+        // Donation Form
+    document.getElementById('donationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate donor name
+            const donorName = document.getElementById('donor-name').value;
+            if (!donorName) {
+                showMessage('Please enter your name', false);
+                return;
+            }
+            
+            // Validate phone number
+            const phone = document.getElementById('donor-phone').value;
+            if (!validatePhone(phone)) {
+                showMessage('Please enter a valid 10-digit phone number starting with 6,7,8 or 9', false);
+                return;
+            }
+            
+            // Validate email matches registered email
+            const email = document.getElementById('donor-email').value;
+            if (email !== currentUser.email) {
+                showMessage('Please use your registered email address', false);
+                return;
+            }
+            
+                try {
+                    const payload = {
+                        donor_name: document.getElementById('donor-name').value,
+                        donor_email: document.getElementById('donor-email').value,
+                        donor_phone: document.getElementById('donor-phone').value,
+                        food_description: document.getElementById('donation-description') ? document.getElementById('donation-description').value : '',
+                        quantity: document.getElementById('donation-quantity') ? document.getElementById('donation-quantity').value : ''
+                    };
+
+                    const res = await fetch('/api/donations', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (res.ok) {
+                        const data = await res.json();
+                        showMessage('Donation submitted — it will appear in admin pending list.', true);
+                        this.reset();
+                        showPage('home-page');
+                    } else {
+                        // fallback to local behaviour
+                        showMessage('Server error submitting donation. Saved locally.', false);
+                        this.reset();
+                        showPage('home-page');
+                    }
+                } catch (err) {
+                    console.warn('Donation submit failed, saving locally:', err);
+                    showMessage('Server unavailable — donation saved locally.', false);
+                    this.reset();
+                    showPage('home-page');
+                }
+        });
+            
+        // Donation Modal Functions
+        function openDonationForm(formUrl) {
+            // Show loader
+            document.getElementById('formLoader').style.display = 'flex';
+            document.getElementById('donationFormFrame').src = formUrl;
+            document.getElementById('donationModal').style.display = 'block';
+            
+            // Add Google Form submit event listener
+            window.addEventListener('message', function(event) {
+                if (event.origin === "https://docs.google.com" && 
+                    event.data === "formSubmitted") {
+                    alert('Thank you for scheduling your donation! The orphanage will contact you soon.');
+                    closeModal();
+                }
+            });
+        }
+
+        /* Feedback Page Functions */
+        function initializeFeedbackPage() {
+            // Set current datetime
+            document.getElementById('feedback-datetime').value = new Date().toLocaleString();
+            
+            // Start location tracking
+            startFeedbackLocationTracking();
+            
+            // Start camera
+            navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+                feedbackCameraStream = stream;
+                document.getElementById('feedback-video').srcObject = stream;
+            }).catch(err => {
+                alert("Camera access denied: " + err);
+            });
+            
+            // Load existing posts
+            renderFeedbackPosts();
+            
+            // Set up validation for email and phone
+            document.getElementById('feedback-email').addEventListener('input', function(e) {
+                const email = e.target.value;
+                const errorElement = document.getElementById('email-error');
+                
+                if (email && !validateEmail(email)) {
+                    errorElement.style.display = 'block';
+                } else {
+                    errorElement.style.display = 'none';
+                }
+            });
+
+            document.getElementById('feedback-phone').addEventListener('input', function(e) {
+                const phone = e.target.value;
+                const errorElement = document.getElementById('phone-error');
+                
+                if (phone && !validatePhone(phone)) {
+                    errorElement.style.display = 'block';
+                } else {
+                    errorElement.style.display = 'none';
+                }
+            });
+        }
+
+        // Get live location updates for feedback page
+        function startFeedbackLocationTracking() {
+            if (navigator.geolocation) {
+                // First get current position
+                navigator.geolocation.getCurrentPosition(async position => {
+                    updateFeedbackLocation(position);
+                    
+                    // Then watch for changes
+                    feedbackWatchId = navigator.geolocation.watchPosition(
+                        updateFeedbackLocation,
+                        handleFeedbackLocationError,
+                        { 
+                            enableHighAccuracy: true,
+                            maximumAge: 10000,
+                            timeout: 5000
+                        }
+                    );
+                }, handleFeedbackLocationError);
+            } else {
+                document.getElementById('feedback-area').value = "Geolocation not supported";
+                document.getElementById('feedback-location-data').textContent = "Geolocation not supported";
+            }
+        }
+
+        function updateFeedbackLocation(position) {
+            feedbackLat = position.coords.latitude.toFixed(6);
+            feedbackLon = position.coords.longitude.toFixed(6);
+            document.getElementById('feedback-location').value = `Lat: ${feedbackLat}, Lon: ${feedbackLon}`;
+            document.getElementById('feedback-location-data').textContent = `Lat: ${feedbackLat}, Lon: ${feedbackLon} (Live)`;
+            
+            // Update area name periodically (not too often to avoid API rate limits)
+            if (!feedbackAreaName || Date.now() - lastFeedbackAreaUpdate > 30000) { // Update every 30 seconds
+                updateFeedbackAreaName(feedbackLat, feedbackLon);
+                lastFeedbackAreaUpdate = Date.now();
+            }
+        }
+
+        let lastFeedbackAreaUpdate = 0;
+        async function updateFeedbackAreaName(lat, lon) {
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+                const data = await res.json();
+                feedbackAreaName = data.address.city || data.address.town || data.address.village || data.display_name || "Unknown Area";
+                document.getElementById('feedback-area').value = feedbackAreaName;
+            } catch {
+                document.getElementById('feedback-area').value = "Unable to fetch area";
+            }
+        }
+
+        function handleFeedbackLocationError(error) {
+            let message = "";
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    message = "Location permission denied";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    message = "Location information unavailable";
+                    break;
+                case error.TIMEOUT:
+                    message = "Location request timed out";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    message = "Unknown error occurred";
+                    break;
+            }
+            document.getElementById('feedback-area').value = message;
+            document.getElementById('feedback-location-data').textContent = message;
+        }
+
+        function capturePhoto() {
+            const name = document.getElementById('feedback-name').value;
+            const phone = document.getElementById('feedback-phone').value;
+            const email = document.getElementById('feedback-email').value;
+
+            // Validate all fields
+            if (!name) {
+                alert("Please enter your name");
+                return;
+            }
+            
+            if (!validatePhone(phone)) {
+                alert("Please enter a valid 10-digit phone number starting with 6,7,8 or 9");
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                alert("Please enter a valid email address");
+                return;
+            }
+
+            const canvas = document.getElementById('feedback-canvas');
+            const video = document.getElementById('feedback-video');
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            canvas.style.display = "block";
+            video.style.display = "none";
+
+            const time = new Date().toLocaleString();
+
+            // Overlay details
+            ctx.fillStyle = "white";
+            ctx.font = "10px Arial";
+            ctx.fillText(`Name: ${name}`, 8, canvas.height - 50);
+            ctx.fillText(`Lat: ${feedbackLat}, Lon: ${feedbackLon}`, 8, canvas.height - 38);
+            ctx.fillText(`Area: ${feedbackAreaName.substring(0, 20)}...`, 8, canvas.height - 26);
+            ctx.fillText(`Time: ${time}`, 8, canvas.height - 14);
+
+            // Show delete and retake buttons
+            document.getElementById('feedback-retake-btn').style.display = "inline-block";
+            document.getElementById('feedback-delete-btn').style.display = "block";
+            document.getElementById('feedback-capture-btn').style.display = "none";
+            feedbackHasCapturedPhoto = true;
+        }
+
+        function retakePhoto() {
+            const video = document.getElementById('feedback-video');
+            const canvas = document.getElementById('feedback-canvas');
+            
+            video.style.display = "block";
+            canvas.style.display = "none";
+            document.getElementById('feedback-retake-btn').style.display = "none";
+            document.getElementById('feedback-delete-btn').style.display = "none";
+            document.getElementById('feedback-capture-btn').style.display = "inline-block";
+            feedbackHasCapturedPhoto = false;
+        }
+
+        function deletePhoto() {
+            retakePhoto();
+            feedbackHasCapturedPhoto = false;
+        }
+
+        function uploadFeedback() {
+            const name = document.getElementById('feedback-name').value;
+            const phone = document.getElementById('feedback-phone').value;
+            const email = document.getElementById('feedback-email').value;
+            const area = document.getElementById('feedback-area').value;
+            const location = document.getElementById('feedback-location').value;
+            const time = document.getElementById('feedback-datetime').value;
+            const comments = document.getElementById('feedback-comments').value;
+            const showAppreciation = document.getElementById('feedback-appreciation').checked;
+
+            const canvas = document.getElementById('feedback-canvas');
+            
+            // Validate all fields
+            if (!name) {
+                alert("Please enter your name");
+                return;
+            }
+            
+            if (!validatePhone(phone)) {
+                alert("Please enter a valid 10-digit phone number starting with 6,7,8 or 9");
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                alert("Please enter a valid email address");
+                return;
+            }
+
+            if (!feedbackHasCapturedPhoto) {
+                alert("Please capture a photo first.");
+                return;
+            }
+
+            const imgData = canvas.toDataURL();
+
+            if (!imgData || !comments) {
+                alert("Please add a description of your contribution.");
+                return;
+            }
+
+            // Create new post object
+            const newPost = {
+                id: Date.now(),
+                image: imgData,
+                name: name,
+                location: location,
+                area: area,
+                time: time,
+                comments: comments,
+                showAppreciation: showAppreciation,
+                likes: 0,
+                userComments: []
+            };
+
+            // Add to posts array
+            feedbackPosts.unshift(newPost);
+            localStorage.setItem('feedbackPosts', JSON.stringify(feedbackPosts));
+            
+            // Render all posts
+            renderFeedbackPosts();
+            
+            // Clear form
+            document.getElementById('feedback-name').value = "";
+            document.getElementById('feedback-phone').value = "";
+            document.getElementById('feedback-email').value = "";
+            document.getElementById('feedback-comments').value = "";
+            document.getElementById('feedback-appreciation').checked = false;
+            
+            // Reset camera
+            retakePhoto();
+            
+            // Scroll to show the new post
+            document.getElementById('feedback-postsContainer').scrollIntoView({ behavior: 'smooth' });
+            
+            showMessage('Thank you for sharing your contribution!', true);
+        }
+
+        function renderFeedbackPosts() {
+            const postsContainer = document.getElementById('feedback-postsContainer');
+            postsContainer.innerHTML = "";
+            
+            feedbackPosts.forEach(post => {
+                const postElement = document.createElement("div");
+                postElement.className = "post";
+                postElement.dataset.id = post.id;
+                
+                postElement.innerHTML = `
+                    <img src="${post.image}" class="post-image" alt="Food contribution">
+                    <div class="post-meta">
+                        <div class="post-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${post.location}</span>
+                        </div>
+                        <div class="post-time">${post.time}</div>
+                    </div>
+                    <div class="post-donor">Shared by ${post.name}</div>
+                    <div class="post-desc">${post.comments.replace(/\n/g, '<br>')}</div>
+                    
+                    ${post.showAppreciation ? `
+                    <div class="appreciation-note">
+                        🌟 Thank you to everyone who made this possible!
+                    </div>
+                    ` : ''}
+                    
+                    <div class="post-stats">
+                        <div class="post-stat">
+                            <i class="fas fa-heart"></i>
+                            <span class="like-count">${post.likes}</span>
+                        </div>
+                        <div class="post-stat">
+                            <i class="fas fa-comment"></i>
+                            <span class="comment-count">${post.userComments.length}</span>
+                        </div>
+                        <div class="post-stat">
+                            <i class="fas fa-utensils"></i>
+                            <span>Meals shared</span>
+                        </div>
+                    </div>
+                    
+                    <div class="post-comments">
+                        ${post.userComments.map(comment => `
+                            <div class="comment">
+                                <div class="comment-author">${comment.author}</div>
+                                <div class="comment-text">${comment.text}</div>
+                            </div>
+                        `).join('')}
+                        
+                        <div class="comment-form">
+                            <input type="text" class="comment-input" placeholder="Add a comment...">
+                            <button class="comment-submit" onclick="addFeedbackComment(${post.id})">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                postsContainer.appendChild(postElement);
+            });
+        }
+
+        function addFeedbackComment(postId) {
+            const post = feedbackPosts.find(p => p.id === postId);
+            if (!post) return;
+            
+            const postElement = document.querySelector(`.post[data-id="${postId}"]`);
+            const commentInput = postElement.querySelector('.comment-input');
+            const commentText = commentInput.value.trim();
+            
+            if (commentText) {
+                post.userComments.push({
+                    author: "You",
+                    text: commentText,
+                    time: new Date().toLocaleString()
+                });
+                
+                // Save to localStorage
+                localStorage.setItem('feedbackPosts', JSON.stringify(feedbackPosts));
+                
+                // Update comment count
+                postElement.querySelector('.comment-count').textContent = post.userComments.length;
+                
+                // Add new comment to the list
+                const commentsContainer = postElement.querySelector('.post-comments');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment';
+                newComment.innerHTML = `
+                    <div class="comment-author">You</div>
+                    <div class="comment-text">${commentText}</div>
+                `;
+                
+                // Insert before the comment form
+                commentsContainer.insertBefore(newComment, postElement.querySelector('.comment-form'));
+                
+                // Clear input
+                commentInput.value = '';
+            }
+        }
+
+        // Add like functionality for feedback posts
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('fa-heart') || e.target.classList.contains('post-stat')) {
+                const postStat = e.target.closest('.post-stat');
+                if (!postStat) return;
+                
+                const postElement = postStat.closest('.post');
+                const postId = parseInt(postElement.dataset.id);
+                const post = feedbackPosts.find(p => p.id === postId);
+                
+                if (post) {
+                    post.likes++;
+                    localStorage.setItem('feedbackPosts', JSON.stringify(feedbackPosts));
+                    postStat.querySelector('.like-count').textContent = post.likes;
+                    
+                    // Add visual feedback
+                    const heartIcon = postStat.querySelector('.fa-heart');
+                    heartIcon.style.color = '#e53935';
+                    heartIcon.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        heartIcon.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            }
+        });
+
+        // Donation Modal Functions
+        function openScheduleModal(orphanageName) {
+            const formUrls = {
+                'G.S Foundation': 'https://docs.google.com/forms/d/e/1FAIpQLSdMd0Vd4weQDNB-h7Xx4G2H0YGtJHIRoS5_mH-S7T3WEcpqgQ/viewform?embedded=true',
+                'Manasu Orphanage': 'https://docs.google.com/forms/d/e/1FAIpQLSdMd0Vd4weQDNB-h7Xx4G2H0YGtJHIRoS5_mH-S7T3WEcpqgQ/viewform?embedded=true',
+                'Aradhana Children Home': 'https://docs.google.com/forms/d/e/1FAIpQLSdMd0Vd4weQDNB-h7Xx4G2H0YGtJHIRoS5_mH-S7T3WEcpqgQ/viewform?embedded=true'
+            };
+            
+            const formUrl = formUrls[orphanageName];
+            if (!formUrl) {
+                alert('Sorry, donation form not available for this orphanage.');
+                return;
+            }
+
+            // Show loader and modal
+            document.getElementById('formLoader').style.display = 'flex';
+            document.getElementById('donationModal').style.display = 'block';
+            
+            // Set iframe src after a short delay to ensure loader is visible
+            setTimeout(() => {
+                document.getElementById('donationFormFrame').src = formUrl;
+            }, 100);
+            
+            // Add Google Form submit event listener
+            window.addEventListener('message', function(event) {
+                if (event.origin === "https://docs.google.com" && 
+                    event.data === "formSubmitted") {
+                    alert('Thank you for scheduling your donation! The orphanage will contact you soon.');
+                    closeModal();
+                }
+            });
+        }
+        
+        function hideLoader() {
+            document.getElementById('formLoader').style.display = 'none';
+        }
+        
+        function closeModal() {
+            document.getElementById('donationModal').style.display = 'none';
+            document.getElementById('donationFormFrame').src = '';
+        }
+        
+        // Close when clicking outside modal
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('donationModal')) {
+                closeModal();
+            }
+        }
+
+        // Clean up when page unloads
+        window.addEventListener('beforeunload', function() {
+            // Clean up geolocation watchers
+            if (feedbackWatchId) {
+                navigator.geolocation.clearWatch(feedbackWatchId);
+            }
+            
+            // Clean up camera streams
+            if (feedbackCameraStream) {
+                feedbackCameraStream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+                // Initialize the app
+                (function tryAutoLogin(){
+                    const emailEl = document.getElementById('login-email');
+                    const passEl = document.getElementById('login-password');
+                    if (!emailEl || !passEl) return; // nothing to do if inputs not present
+
+                    fetch('/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: emailEl.value,
+                            password: passEl.value
+                        })
+                    })
+                    .then(response => response.text())
+                    .then(data => {
+                        if (data.trim() === 'success') {
+                            // Login success logic
+                        } else {
+                            // Show error
+                        }
+                    })
+                    .catch(err => console.error('Login request failed', err));
+                })();
+
+        initializeApp();
+       
+    </script>
+        <script>
+            async function resendVerification() {
+                const email = document.getElementById('login-email') && document.getElementById('login-email').value;
+                if (!email) {
+                    alert('Please enter your email in the login form first.');
+                    return;
+                }
+                try {
+                    const res = await fetch('/resend', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email })
+                    });
+                    const data = await res.json();
+                    if (data && data.emailSent) {
+                        alert('Verification email sent. Check your inbox.');
+                    } else if (data && data.verifyUrl) {
+                        // SMTP may not be configured or sending failed – show URL for testing
+                        const ok = confirm('Could not send email automatically. Click OK to open verification link now.');
+                        if (ok) window.open(data.verifyUrl, '_blank');
+                    } else {
+                        alert((data && data.message) || 'Resend request completed.');
+                    }
+                } catch (err) {
+                    console.error('Resend failed', err);
+                    alert('Failed to resend verification email. Check console for details.');
+                }
+            }
+        </script>
+</body>
+</html>
